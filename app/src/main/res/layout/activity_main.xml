@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/title_daily_steps"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Langkah Harian"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="17dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="221dp"
+        android:layout_height="221dp"
+        app:layout_constraintTop_toBottomOf="@id/title_daily_steps"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:progress="100"
+            app:indicatorColor="#488A95E6"
+            app:indicatorSize="221dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:trackColor="#48C8D0FD"
+            app:trackThickness="16dp" />
+
+        <!-- progress circle -->
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/pi_circular_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:max="100"
+            android:progress="15"
+            app:indicatorColor="#3249D9"
+            app:indicatorSize="221dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:trackColor="#48C8D0FD"
+            app:trackCornerRadius="100dp"
+            app:trackThickness="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/pi_circular_progress"
+            app:layout_constraintEnd_toEndOf="@id/pi_circular_progress"
+            app:layout_constraintStart_toStartOf="@id/pi_circular_progress"
+            app:layout_constraintTop_toTopOf="@id/pi_circular_progress">
+
+            <TextView
+                android:id="@+id/tv_step_remaining"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5400"
+                android:gravity="center"
+                android:textColor="#3249D9"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:text="langkah tersisa"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
